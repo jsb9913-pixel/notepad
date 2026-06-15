@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📝 내 메모장</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 좌측: 노트북 / 태그 -->
+      <aside class="sidebar">
+        <div class="brand">📝 내 메모장</div>
+
+        <nav class="nav">
+          <button class="nav-item" data-view="all">📄 모든 노트</button>
+          <button class="nav-item" data-view="trash">🗑️ 휴지통</button>
+        </nav>
+
+        <div class="section-head">
+          <span>노트북</span>
+          <button id="add-notebook" title="노트북 추가">＋</button>
+        </div>
+        <ul id="notebook-list" class="list"></ul>
+
+        <div class="section-head"><span>태그</span></div>
+        <ul id="tag-list" class="list tags"></ul>
+
+        <button id="logout" class="logout hidden">🚪 로그아웃</button>
+      </aside>
+
+      <!-- 중앙: 노트 목록 -->
+      <section class="notelist">
+        <div class="notelist-head">
+          <input id="search" type="search" placeholder="🔍 검색..." />
+          <button id="new-note" title="새 노트">＋ 새 노트</button>
+        </div>
+        <div id="notelist-title" class="notelist-context">모든 노트</div>
+        <ul id="note-list" class="list notes"></ul>
+      </section>
+
+      <!-- 우측: 에디터 -->
+      <main class="editor">
+        <div id="empty-state" class="empty-state">
+          <div>
+            <div class="empty-icon">📝</div>
+            <p>노트를 선택하거나 새로 만드세요.</p>
+          </div>
+        </div>
+
+        <div id="editor-pane" class="editor-pane hidden">
+          <div class="editor-bar">
+            <select id="note-notebook" title="노트북"></select>
+            <span id="save-status" class="save-status"></span>
+            <span class="spacer"></span>
+            <button id="restore-note" class="hidden">복원</button>
+            <button id="delete-note" title="삭제">🗑️</button>
+          </div>
+
+          <input id="note-title" class="note-title" placeholder="제목" />
+
+          <div class="toolbar">
+            <button data-cmd="bold" title="굵게"><b>B</b></button>
+            <button data-cmd="italic" title="기울임"><i>I</i></button>
+            <button data-cmd="underline" title="밑줄"><u>U</u></button>
+            <button data-cmd="strikeThrough" title="취소선"><s>S</s></button>
+            <span class="divider"></span>
+            <button data-cmd="formatBlock" data-val="h1" title="제목1">H1</button>
+            <button data-cmd="formatBlock" data-val="h2" title="제목2">H2</button>
+            <button data-cmd="formatBlock" data-val="p" title="본문">¶</button>
+            <span class="divider"></span>
+            <button data-cmd="insertUnorderedList" title="글머리 목록">• 목록</button>
+            <button data-cmd="insertOrderedList" title="번호 목록">1. 목록</button>
+            <button data-cmd="formatBlock" data-val="blockquote" title="인용">❝</button>
+            <button data-cmd="insertHorizontalRule" title="구분선">―</button>
+            <span class="divider"></span>
+            <button data-cmd="createLink" title="링크">🔗</button>
+            <button data-cmd="removeFormat" title="서식 제거">✕</button>
+          </div>
+
+          <div id="note-content" class="note-content" contenteditable="true"></div>
+
+          <input id="note-tags" class="note-tags" placeholder="태그 (콤마로 구분)" />
+        </div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

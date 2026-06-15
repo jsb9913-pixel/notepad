@@ -1,0 +1,19 @@
+# Render Blueprint — 무료 플랜으로 배포
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: my-notepad
+    runtime: node
+    plan: free # ← 무료 플랜
+    region: singapore # Turso ap-northeast-1(도쿄)와 가까운 리전
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/notebooks
+    envVars:
+      - key: TURSO_URL
+        sync: false # 대시보드에서 직접 입력 (비밀값)
+      - key: TURSO_TOKEN
+        sync: false # 대시보드에서 직접 입력 (비밀값)
+      - key: APP_PASSWORD
+        sync: false # 로그인 비밀번호. 대시보드에서 직접 입력
+        # (비워두면 인증 없이 누구나 접근 가능)
