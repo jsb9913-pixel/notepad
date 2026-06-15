@@ -8,7 +8,7 @@ services:
     region: singapore # Turso ap-northeast-1(도쿄)와 가까운 리전
     buildCommand: npm install
     startCommand: npm start
-    healthCheckPath: /api/notebooks
+    healthCheckPath: /api/me # 인증 불필요한 공개 엔드포인트 (항상 200)
     envVars:
       - key: TURSO_URL
         sync: false # 대시보드에서 직접 입력 (비밀값)
